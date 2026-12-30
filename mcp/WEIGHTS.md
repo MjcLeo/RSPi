@@ -1,16 +1,36 @@
-# 遥感算法权重百度网盘清单
+# 遥感算法权重下载清单
 
-> 本文件只登记已收到的百度网盘分享链接、提取码、已知文件名与大小。权重本体、压缩包与模型文件**不入库**。各算法 MCP 正式接入后，仍应按 [`README.md`](./README.md) 第 3 节，把对应条目写入 `mcp/<tool-name>/weights/README.md`。
+> 本文件只登记已收到权重的下载入口、已知文件名、大小与 SHA-256。权重本体、压缩包与模型文件**不入库**。各算法 MCP 正式接入后，仍应按 [`README.md`](./README.md) 第 3 节，把对应条目写入 `mcp/<tool-name>/weights/README.md`。
 
-当前 `mcp/` 尚未收录可运行的算法 MCP 封装。下列三份分享按提供方原样登记，供下载与后续接入使用。未成功取得的校验值不补写。
+当前 `mcp/` 尚未收录可运行的算法 MCP 封装。三份已收到的权重现同时托管在 ModelScope 数据集，百度网盘分享仍作为备用下载源。仓库不保存任何访问令牌。
+
+## ModelScope 数据集
+
+- **数据集**：`gky03178/RSPi-weights`（ModelScope 国际站）
+- **页面**：https://www.modelscope.ai/datasets/gky03178/RSPi-weights
+- **可见性**：目前为私有。下载前需由所有者授予访问权限，或待数据集改为公开后再下载。
+- **目录**：
+  - `local-inspection/rs-local-inspection-weights.zip`（1562440243 字节，SHA-256 `06a2a256e10fd94973f674fc4613bf61ce8199795d79637d57a2bbc448a130e1`）
+  - `change-review/SceneC-53-weights.zip`（7951271413 字节，SHA-256 `d416aa7701facb641ff10cdb7066bfead15725aa60ab33b9d369a9d43a7cc503`）
+  - `change-review/SceneC-53-weights.zip.sha256`
+  - `building-dora/`：布局与百度分享「DORA-weights」相同，含 `checkpoints/`、`SAMPolyBuild/`、`LICENSE.md`、`README.md`、`SHA256SUMS.txt`；共 14 个权重文件，合计 13126315793 字节
+
+下载示例（请把 `<your token>` 换成自己的令牌，不要把令牌写入本仓库）：
+
+```bash
+MODELSCOPE_DOMAIN=www.modelscope.ai modelscope login --token <your token>
+MODELSCOPE_DOMAIN=www.modelscope.ai modelscope download --dataset gky03178/RSPi-weights --local_dir ./weights
+```
+
+较旧的 ModelScope CLI（例如 1.34）不接受 `--endpoint`，请改用环境变量 `MODELSCOPE_DOMAIN` 指向国际站。
 
 ## 总览
 
-| 提供方 | 分享内容 | 百度网盘 | 提取码 |
-| --- | --- | --- | --- |
-| 主动局部精查 | `rs-local-inspection-weights.zip`（1562440243 字节） | https://pan.baidu.com/s/1cXyEX2LBeTWJLU8UKBQvaA?pwd=nh1v | `nh1v` |
-| 变化复核小组 | 文件夹「变化复核小组工具权重」 | https://pan.baidu.com/s/1PloTsAwvsWgw9GSuJd0PhA?pwd=rspb | `rspb` |
-| 建筑组 | 文件夹「DORA-weights」 | https://pan.baidu.com/s/1FEK-Z-yL2e-aTGBxjspTig?pwd=f67f | `f67f` |
+| 提供方 | 分享内容 | ModelScope 路径 | 百度网盘（备用） | 提取码 |
+| --- | --- | --- | --- | --- |
+| 主动局部精查 | `rs-local-inspection-weights.zip`（1562440243 字节） | `local-inspection/rs-local-inspection-weights.zip` | https://pan.baidu.com/s/1cXyEX2LBeTWJLU8UKBQvaA?pwd=nh1v | `nh1v` |
+| 变化复核小组 | 文件夹「变化复核小组工具权重」 | `change-review/` | https://pan.baidu.com/s/1PloTsAwvsWgw9GSuJd0PhA?pwd=rspb | `rspb` |
+| 建筑组 | 文件夹「DORA-weights」 | `building-dora/` | https://pan.baidu.com/s/1FEK-Z-yL2e-aTGBxjspTig?pwd=f67f | `f67f` |
 
 下载后请将权重放到对应工具目录的 `weights/`（或通过 `RSPI_MCP_WEIGHTS_DIR` 指定的仓库外目录）。压缩包需先解压。Git 仓库继续忽略 `.zip`、`.pth`、`.safetensors` 等权重与归档文件。
 
@@ -20,9 +40,10 @@
 
 - **文件**：`rs-local-inspection-weights.zip`
 - **大小**：1562440243 字节
-- **百度网盘**：https://pan.baidu.com/s/1cXyEX2LBeTWJLU8UKBQvaA?pwd=nh1v
+- **SHA-256**：`06a2a256e10fd94973f674fc4613bf61ce8199795d79637d57a2bbc448a130e1`
+- **ModelScope**：`local-inspection/rs-local-inspection-weights.zip`
+- **百度网盘（备用）**：https://pan.baidu.com/s/1cXyEX2LBeTWJLU8UKBQvaA?pwd=nh1v
 - **提取码**：`nh1v`
-- **SHA-256**：尚未登记（本次未提供校验值）
 
 该分享对应仓库内 [主动局部精查示例](../examples/local-inspection/README.md) 所需的外部算法权重。示例本身不附带权重文件。
 
@@ -31,24 +52,24 @@
 ## 2. 变化复核小组
 
 - **共享文件夹**：变化复核小组工具权重
-- **百度网盘**：https://pan.baidu.com/s/1PloTsAwvsWgw9GSuJd0PhA?pwd=rspb
+- **ModelScope**：`change-review/`
+- **百度网盘（备用）**：https://pan.baidu.com/s/1PloTsAwvsWgw9GSuJd0PhA?pwd=rspb
 - **提取码**：`rspb`
-
-分享内已观察到的文件：
 
 | 文件名 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `SceneC-53-weights.zip` | 7951271413 字节 | 尚未登记 |
-| `SceneC-53-weights.zip.sha256` | 88 字节 | 尚未登记 |
+| `SceneC-53-weights.zip` | 7951271413 字节 | `d416aa7701facb641ff10cdb7066bfead15725aa60ab33b9d369a9d43a7cc503` |
+| `SceneC-53-weights.zip.sha256` | 88 字节 | 校验文件本身的 SHA-256 未单独登记 |
 
-`SceneC-53-weights.zip.sha256` 本次未能成功下载，因此这里不填写压缩包的 SHA-256。下载该校验文件后，可用其内容核对 `SceneC-53-weights.zip`。
+可用 `SceneC-53-weights.zip.sha256` 的内容核对 `SceneC-53-weights.zip`。
 
 ---
 
 ## 3. 建筑组
 
 - **共享文件夹**：DORA-weights
-- **百度网盘**：https://pan.baidu.com/s/1FEK-Z-yL2e-aTGBxjspTig?pwd=f67f
+- **ModelScope**：`building-dora/`
+- **百度网盘（备用）**：https://pan.baidu.com/s/1FEK-Z-yL2e-aTGBxjspTig?pwd=f67f
 - **提取码**：`f67f`
 
 分享内已观察到的顶层内容：
@@ -61,7 +82,9 @@
 
 `checkpoints/` 含 13 个 `.safetensors` 文件及许可文件。`SAMPolyBuild/` 含 `auto_whumix.pth`（459166481 字节）与 `LICENSE`。
 
-一份内容对应的说明记载共有 **14** 个权重文件，合计 **13126315793** 字节。下列 SHA-256 按该说明中的 `SHA256SUMS.txt` 原文抄录，便于下载后核对；百度分享页上的 `SHA256SUMS.txt` 仍应以下载到的文件为准。
+一份内容对应的说明记载共有 **14** 个权重文件，合计 **13126315793** 字节。下列 SHA-256 按该说明中的 `SHA256SUMS.txt` 原文抄录，便于下载后核对；分享页上的 `SHA256SUMS.txt` 仍应以下载到的文件为准。
+
+建筑组权重来自 DORA 相关发布。其中多项许可将使用范围限制为**非商业研究**用途；下载后请同时阅读 `LICENSE.md` 与 `README.md`，并按各文件自身许可使用。
 
 | 相对路径 | SHA-256 |
 | --- | --- |
@@ -95,5 +118,6 @@ shasum -a 256 -c SHA256SUMS.txt
 ## 存放约定
 
 1. 不要把上述压缩包或权重文件提交到本仓库。
-2. 算法 MCP 接入时，将本清单中的链接、提取码、大小与 SHA-256 同步到 `mcp/<tool-name>/weights/README.md`。
-3. 服务默认从 `mcp/<tool-name>/weights/` 读取权重，并应支持 `RSPI_MCP_WEIGHTS_DIR` 覆写到仓库外目录。
+2. 不要把 ModelScope 或其他平台的访问令牌写入本仓库。
+3. 算法 MCP 接入时，将本清单中的链接、提取码、大小与 SHA-256 同步到 `mcp/<tool-name>/weights/README.md`。
+4. 服务默认从 `mcp/<tool-name>/weights/` 读取权重，并应支持 `RSPI_MCP_WEIGHTS_DIR` 覆写到仓库外目录。

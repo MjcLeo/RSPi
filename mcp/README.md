@@ -69,7 +69,7 @@ mcp/
    - 网盘下载地址与提取码（如有）
    - 本地存放路径（默认放置于 `mcp/<tool-name>/weights/`）
    - **SHA-256 校验值**（推荐同步提供 `weights/SHA256SUMS.txt`）
-   已收到、但对应 MCP 目录尚未落地的权重，先集中登记在 [`WEIGHTS.md`](./WEIGHTS.md)。目前三份权重托管在 ModelScope 数据集 `gky03178/RSPi-weights`（国际站，当前为私有），百度网盘分享作为备用源。
+   已收到、但对应 MCP 目录尚未落地的权重，先集中登记在 [`WEIGHTS.md`](./WEIGHTS.md)。目前三份权重托管在公开的 ModelScope 数据集 `gky03178/RSPi-weights`（国际站，无需登录即可下载），百度网盘分享作为备用源。
 3. **支持外部目录覆写**：服务代码默认从 `mcp/<tool-name>/weights/` 读取权重，同时**必须支持通过环境变量指定自定义权重目录**（统一推荐使用 `RSPI_MCP_WEIGHTS_DIR`，若需区分多工具可再支持工具专属变量，优先级：`工具专属变量 > RSPI_MCP_WEIGHTS_DIR > ./weights`），方便用户将权重统一放在仓库外的大容量磁盘目录。
 4. **缺失权重清晰提示**：当权重文件不存在或校验失败时，禁止静默从外网下载未授权文件，也不要只抛出底层堆栈；应返回明确错误信息，告知缺失的文件名及对应的 `mcp/<tool-name>/weights/README.md` 下载指引。
 
@@ -158,6 +158,6 @@ pnpm rspi doctor
 | --- | --- | --- | --- | --- | --- |
 | *(待接入，请参考 [`_template/`](./_template/) 提交首个遥感算法 MCP)* | — | — | — | — | — |
 
-已收到的权重（主动局部精查、变化复核小组、建筑组）见 [`WEIGHTS.md`](./WEIGHTS.md)。主下载入口为 ModelScope 数据集 [`gky03178/RSPi-weights`](https://www.modelscope.ai/datasets/gky03178/RSPi-weights)（当前私有，需所有者授权），百度网盘链接作为备用源。该清单只保存链接与已知元数据，不代表对应 MCP 服务已接入本目录。
+已收到的权重（主动局部精查、变化复核小组、建筑组）见 [`WEIGHTS.md`](./WEIGHTS.md)。主下载入口为公开的 ModelScope 数据集 [`gky03178/RSPi-weights`](https://www.modelscope.ai/datasets/gky03178/RSPi-weights)，无需登录即可下载；百度网盘链接作为备用源。该清单只保存链接与已知元数据，不代表对应 MCP 服务已接入本目录。
 
 > 如需查看对接外部独立仓库（含引导式任务绑定与证据归档）的完整示例，请参阅 [examples/local-inspection/README.md](../examples/local-inspection/README.md)。

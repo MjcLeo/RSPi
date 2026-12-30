@@ -2,23 +2,22 @@
 
 > 本文件只登记已收到权重的下载入口、已知文件名、大小与 SHA-256。权重本体、压缩包与模型文件**不入库**。各算法 MCP 正式接入后，仍应按 [`README.md`](./README.md) 第 3 节，把对应条目写入 `mcp/<tool-name>/weights/README.md`。
 
-当前 `mcp/` 尚未收录可运行的算法 MCP 封装。三份已收到的权重现同时托管在 ModelScope 数据集，百度网盘分享仍作为备用下载源。仓库不保存任何访问令牌。
+当前 `mcp/` 尚未收录可运行的算法 MCP 封装。三份已收到的权重现同时托管在 ModelScope 数据集，百度网盘分享仍作为备用下载源。
 
 ## ModelScope 数据集
 
 - **数据集**：`gky03178/RSPi-weights`（ModelScope 国际站）
 - **页面**：https://www.modelscope.ai/datasets/gky03178/RSPi-weights
-- **可见性**：目前为私有。下载前需由所有者授予访问权限，或待数据集改为公开后再下载。
+- **可见性**：公开。无需登录即可下载。
 - **目录**：
   - `local-inspection/rs-local-inspection-weights.zip`（1562440243 字节，SHA-256 `06a2a256e10fd94973f674fc4613bf61ce8199795d79637d57a2bbc448a130e1`）
   - `change-review/SceneC-53-weights.zip`（7951271413 字节，SHA-256 `d416aa7701facb641ff10cdb7066bfead15725aa60ab33b9d369a9d43a7cc503`）
   - `change-review/SceneC-53-weights.zip.sha256`
   - `building-dora/`：布局与百度分享「DORA-weights」相同，含 `checkpoints/`、`SAMPolyBuild/`、`LICENSE.md`、`README.md`、`SHA256SUMS.txt`；共 14 个权重文件，合计 13126315793 字节
 
-下载示例（请把 `<your token>` 换成自己的令牌，不要把令牌写入本仓库）：
+下载示例：
 
 ```bash
-MODELSCOPE_DOMAIN=www.modelscope.ai modelscope login --token <your token>
 MODELSCOPE_DOMAIN=www.modelscope.ai modelscope download --dataset gky03178/RSPi-weights --local_dir ./weights
 ```
 
@@ -84,7 +83,7 @@ MODELSCOPE_DOMAIN=www.modelscope.ai modelscope download --dataset gky03178/RSPi-
 
 一份内容对应的说明记载共有 **14** 个权重文件，合计 **13126315793** 字节。下列 SHA-256 按该说明中的 `SHA256SUMS.txt` 原文抄录，便于下载后核对；分享页上的 `SHA256SUMS.txt` 仍应以下载到的文件为准。
 
-建筑组权重来自 DORA 相关发布。其中多项许可将使用范围限制为**非商业研究**用途；下载后请同时阅读 `LICENSE.md` 与 `README.md`，并按各文件自身许可使用。
+建筑组的 DORA 权重**仅供非商业研究使用**。请保留随附的全部 LICENSE 文件（`LICENSE.md`、`checkpoints/` 下的许可文件、`SAMPolyBuild/LICENSE`），并遵守其中的许可与署名要求。
 
 | 相对路径 | SHA-256 |
 | --- | --- |
@@ -118,6 +117,5 @@ shasum -a 256 -c SHA256SUMS.txt
 ## 存放约定
 
 1. 不要把上述压缩包或权重文件提交到本仓库。
-2. 不要把 ModelScope 或其他平台的访问令牌写入本仓库。
-3. 算法 MCP 接入时，将本清单中的链接、提取码、大小与 SHA-256 同步到 `mcp/<tool-name>/weights/README.md`。
-4. 服务默认从 `mcp/<tool-name>/weights/` 读取权重，并应支持 `RSPI_MCP_WEIGHTS_DIR` 覆写到仓库外目录。
+2. 算法 MCP 接入时，将本清单中的链接、提取码、大小与 SHA-256 同步到 `mcp/<tool-name>/weights/README.md`。
+3. 服务默认从 `mcp/<tool-name>/weights/` 读取权重，并应支持 `RSPI_MCP_WEIGHTS_DIR` 覆写到仓库外目录。

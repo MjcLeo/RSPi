@@ -154,6 +154,6 @@ pnpm rspi doctor
 
 | 目录名 | 算法能力 | 传输方式 | 运行环境 | 权重与网盘指引 | 维护方 |
 | --- | --- | --- | --- | --- | --- |
-| *(待接入，请参考 [`_template/`](./_template/) 提交首个遥感算法 MCP)* | — | — | — | — | — |
+| [scene-router](./scene-router/README.md) | Scene C 统一调度，按问题处理建筑等 17 类变化检测与统计 | stdio | Python 3.11 及独立算法环境 | [53 项交付权重](./scene-router/weights/README.md) | 变化复核小组 |
 
 > 如需查看对接外部独立仓库（含引导式任务绑定与证据归档）的完整示例，请参阅 [examples/local-inspection/README.md](../examples/local-inspection/README.md)。
